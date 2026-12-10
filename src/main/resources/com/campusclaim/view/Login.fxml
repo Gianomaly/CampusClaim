@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.campusclaim.controller.LoginController" styleClass="login-root">
+    <VBox alignment="CENTER" maxWidth="430" spacing="16" styleClass="login-card">
+        <padding><Insets top="42" right="42" bottom="42" left="42"/></padding>
+        <Label text="CAMPUSCLAIM" styleClass="brand-title"/>
+        <Label text="Campus Lost &amp; Found Management" styleClass="login-subtitle"/>
+        <VBox spacing="7">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Enter your staff username" styleClass="input-field"/>
+        </VBox>
+        <VBox spacing="7">
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="input-field"
+                           onAction="#handleLogin"/>
+        </VBox>
+        <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
+        <Button text="Sign In" onAction="#handleLogin" maxWidth="Infinity" styleClass="primary-button"/>
+        <Label text="STAFF ACCESS ONLY" styleClass="small-muted"/>
+    </VBox>
+</StackPane>
