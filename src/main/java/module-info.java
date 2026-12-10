@@ -1,4 +1,5 @@
 module com.campusclaim {
+    requires javafx.base;
     requires javafx.controls;
     requires javafx.fxml;
 
