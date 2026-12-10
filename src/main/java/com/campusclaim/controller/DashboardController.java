@@ -63,7 +63,10 @@ public class DashboardController {
 
         categoryCombo.getItems().setAll(categories);
         statusCombo.getItems().setAll("Unclaimed", "Claimed");
-        filterCategoryCombo.getItems().setAll("All Categories", categories);
+        String[] filterOptions = new String[categories.length + 1];
+        filterOptions[0] = "All Categories";
+        System.arraycopy(categories, 0, filterOptions, 1, categories.length);
+        filterCategoryCombo.getItems().setAll(filterOptions);
         filterCategoryCombo.setValue("All Categories");
         datePicker.setValue(LocalDate.now());
 
