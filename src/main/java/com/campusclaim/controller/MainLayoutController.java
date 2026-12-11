@@ -31,6 +31,7 @@ public class MainLayoutController {
     private static final DateTimeFormatter CLAIM_TIME = DateTimeFormatter.ofPattern("MMM dd, yyyy • hh:mm a");
     @FXML private StackPane contentArea;
     @FXML private Label pageTitle, pageSubtitle, welcomeLabel;
+    @FXML private Button dashboardNav, itemsNav, claimsNav, reportsNav, settingsNav;
     private String staffName = "Staff";
     private TextField idField, nameField, locationField, itemSearch;
     private ComboBox<String> categoryCombo, statusCombo;
@@ -50,8 +51,20 @@ public class MainLayoutController {
     }
     private VBox pageContainer() { VBox box=new VBox(18); box.getStyleClass().add("page-stack"); return box; }
 
+    /** Keeps every sidebar destination visually consistent and marks only the current page. */
+    private void setActiveNavigation(Button activeButton) {
+        Button[] navigation={dashboardNav,itemsNav,claimsNav,reportsNav,settingsNav};
+        for(Button button:navigation) {
+            if(button==null) continue;
+            button.getStyleClass().remove("nav-active");
+        }
+        if(activeButton!=null&&!activeButton.getStyleClass().contains("nav-active")) {
+            activeButton.getStyleClass().add("nav-active");
+        }
+    }
+
     /** Dashboard is an operational landing page, not a duplicate analytics report. */
-    @FXML private void showDashboard() {
+    @FXML private void showDashboard() {\n        setActiveNavigation(dashboardNav);
         VBox page=pageContainer();
         VBox welcome=new VBox(7);
         welcome.getStyleClass().add("welcome-banner");
@@ -69,7 +82,7 @@ public class MainLayoutController {
         showPage("Dashboard","Daily operations and recent campus activity",page);
     }
 
-    @FXML private void showItems() {
+    @FXML private void showItems() {\n        setActiveNavigation(itemsNav);
         VBox page=pageContainer(); HBox heading=new HBox(12); heading.setAlignment(Pos.CENTER_LEFT);
         Label title=new Label("Reported Items"); title.getStyleClass().add("section-title");
         itemSearch=new TextField(); itemSearch.setPromptText("Search by ID, name, category, location or date...");
@@ -86,7 +99,7 @@ public class MainLayoutController {
         showPage("Lost & Found Items","Add, search, update and manage reported belongings",page);
     }
 
-    @FXML private void showClaims() {
+    @FXML private void showClaims() {\n        setActiveNavigation(claimsNav);
         VBox page=pageContainer();
         page.getChildren().add(section("Claim Register","Every claim is recorded with the claimant's name and the exact date and time."));
         ComboBox<String> filter=new ComboBox<>();
@@ -156,7 +169,7 @@ public class MainLayoutController {
     }
 
     /** Analytics is reserved for visual and category-based analysis. */
-    @FXML private void showReports() {
+    @FXML private void showReports() {\n        setActiveNavigation(reportsNav);
         VBox page=pageContainer();
         HBox heading=new HBox(14);
         heading.setAlignment(Pos.CENTER_LEFT);
@@ -245,7 +258,7 @@ public class MainLayoutController {
         return card;
     }
 
-    @FXML private void showSettings() {
+    @FXML private void showSettings() {\n        setActiveNavigation(settingsNav);
         VBox page=pageContainer(),card=new VBox(14); card.getStyleClass().add("page-card");
         Label heading=new Label("Application Information"); heading.getStyleClass().add("section-title");
         Label app=new Label("CampusClaim Desktop Edition"); app.getStyleClass().add("settings-app-name");
