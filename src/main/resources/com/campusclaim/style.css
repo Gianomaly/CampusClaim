@@ -171,3 +171,38 @@
 .items-table .table-row-cell:selected .table-cell.status-unclaimed {
     -fx-text-fill: #89540f;
 }
+
+
+/* Reports and analytics layout */
+.report-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+.report-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.report-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+.category-summary-tile {
+    -fx-background-color: #f6f9fd;
+    -fx-background-radius: 9;
+    -fx-border-color: #e1eaf4;
+    -fx-border-radius: 9;
+    -fx-padding: 12 14;
+    -fx-min-width: 150;
+}
+.category-summary-tile .label:first-child {
+    -fx-text-fill: #53677f;
+    -fx-font-size: 11px;
+}
+.category-summary-tile .category-count {
+    -fx-font-size: 17px;
+}
+.chart-plot-background {
+    -fx-background-color: #fbfdff;
+}
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: #e7eef6;
+}
