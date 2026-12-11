@@ -420,3 +420,21 @@
     -fx-font-size: 12px;
     -fx-text-fill: #53677f;
 }
+
+
+/* Use true black text throughout Reports & Analytics for maximum contrast */
+.report-scroll .chart-title,
+.report-scroll .axis-label,
+.report-scroll .axis .tick-label,
+.report-scroll .chart-legend-item,
+.report-scroll .chart-legend-item .label,
+.report-scroll .chart-pie-label,
+.report-scroll .category-summary-tile .label:first-child,
+.report-scroll .category-summary-tile .category-count,
+.report-scroll .card-heading,
+.report-scroll .helper-text {
+    -fx-text-fill: #000000;
+}
+.report-scroll .chart-pie-label {
+    -fx-fill: #000000;
+}
