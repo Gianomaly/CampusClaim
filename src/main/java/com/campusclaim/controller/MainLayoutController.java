@@ -13,6 +13,10 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.*;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import javafx.stage.FileChooser;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -154,25 +158,88 @@ public class MainLayoutController {
     /** Analytics is reserved for visual and category-based analysis. */
     @FXML private void showReports() {
         VBox page=pageContainer();
-        page.getChildren().add(section("Performance Overview","Explore claim outcomes and the distribution of reported belongings."));
-        page.getChildren().add(summaryCards());
+        HBox heading=new HBox(14);
+        heading.setAlignment(Pos.CENTER_LEFT);
+        VBox headingText=new VBox(5, new Label("Performance Overview"),
+            new Label("Review claim outcomes, reported categories and item records."));
+        headingText.getChildren().get(0).getStyleClass().add("section-title");
+        headingText.getChildren().get(1).getStyleClass().add("helper-text");
+        HBox.setHgrow(headingText,Priority.ALWAYS);
+        Button export=new Button("Download Report (CSV)");
+        export.getStyleClass().add("primary-button");
+        export.setOnAction(e->exportReport());
+        heading.getChildren().addAll(headingText,export);
+        page.getChildren().addAll(heading,summaryCards());
         HBox charts=new HBox(18,statusChartCard(),categoryChartCard());
-        VBox.setVgrow(charts,Priority.ALWAYS);
-        page.getChildren().add(charts);
-        page.getChildren().add(categorySummaryCard());
-        showPage("Reports & Analytics","Visual reports and item-category analysis",page);
+        charts.setAlignment(Pos.TOP_LEFT);
+        page.getChildren().addAll(charts,categorySummaryCard());
+        ScrollPane scroll=new ScrollPane(page);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scroll.getStyleClass().add("report-scroll");
+        showPage("Reports & Analytics","Visual reports and downloadable item records",scroll);
+    }
+
+    /** Exports a spreadsheet-friendly CSV report using the records in the current session. */
+    private void exportReport() {
+        FileChooser chooser=new FileChooser();
+        chooser.setTitle("Save CampusClaim Report");
+        chooser.setInitialFileName("CampusClaim-Report-"+LocalDate.now()+".csv");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Report (*.csv)","*.csv"));
+        java.io.File file=chooser.showSaveDialog(contentArea.getScene().getWindow());
+        if(file==null) return;
+
+        StringBuilder csv=new StringBuilder();
+        csv.append("CAMPUSCLAIM REPORT\\r\\n");
+        csv.append("Generated On,").append(csvValue(LocalDateTime.now().format(
+            DateTimeFormatter.ofPattern("MMM dd, yyyy hh:mm a")))).append("\\r\\n\\r\\n");
+        csv.append("SUMMARY\\r\\nMetric,Value\\r\\n");
+        int total=manager.getItemCount(),claimed=manager.countByStatus("Claimed");
+        csv.append("Total Reported,").append(total).append("\\r\\n");
+        csv.append("Claimed Items,").append(claimed).append("\\r\\n");
+        csv.append("Unclaimed Items,").append(manager.countByStatus("Unclaimed")).append("\\r\\n");
+        csv.append("Claim Rate,").append(String.format(java.util.Locale.US,"%.1f%%",total==0?0:claimed*100.0/total)).append("\\r\\n\\r\\n");
+        csv.append("CATEGORY BREAKDOWN\\r\\nCategory,Item Count\\r\\n");
+        for(String category:categories) {
+            csv.append(csvValue(category)).append(",").append(manager.countByCategory(category)).append("\\r\\n");
+        }
+        csv.append("\\r\\nITEM REGISTER\\r\\n");
+        csv.append("Item ID,Item Name,Category,Location Found,Date Found,Status,Claimed By,Claimed At\\r\\n");
+        for(LostItem item:manager.getAllItems()) {
+            csv.append(csvValue(item.getItemId())).append(",")
+                .append(csvValue(item.getItemName())).append(",")
+                .append(csvValue(item.getCategory())).append(",")
+                .append(csvValue(item.getLocationFound())).append(",")
+                .append(csvValue(item.getDateFound())).append(",")
+                .append(csvValue(item.getStatus())).append(",")
+                .append(csvValue(item.getClaimedBy())).append(",")
+                .append(csvValue(item.getClaimedAt())).append("\\r\\n");
+        }
+        try {
+            Files.writeString(Path.of(file.toURI()),"\\uFEFF"+csv,StandardCharsets.UTF_8);
+            alert(Alert.AlertType.INFORMATION,"Report Downloaded","Your CampusClaim report was saved successfully.");
+        } catch(IOException ex) {
+            alert(Alert.AlertType.ERROR,"Export Failed","The report could not be saved. Please choose another location.");
+        }
+    }
+
+    private String csvValue(String value) {
+        String safe=value==null?"":value;
+        return "\\\""+safe.replace("\\\"","\\\"\\\"")+"\\\"";
     }
 
     private VBox categorySummaryCard() {
         VBox card=new VBox(10); card.getStyleClass().add("page-card");
         Label heading=new Label("Category Totals"); heading.getStyleClass().add("card-heading");
-        GridPane grid=new GridPane(); grid.setHgap(14); grid.setVgap(9);
-        int row=0;
-        for(String category:categories) {
-            int count=manager.countByCategory(category);
-            Label name=new Label(category); Label value=new Label(String.valueOf(count));
-            value.getStyleClass().add("category-count");
-            grid.add(name,0,row); grid.add(value,1,row++);
+        GridPane grid=new GridPane(); grid.setHgap(18); grid.setVgap(12);
+        for(int i=0;i<categories.length;i++) {
+            int count=manager.countByCategory(categories[i]);
+            VBox categoryCard=new VBox(5,new Label(categories[i]),new Label(String.valueOf(count)+" items"));
+            categoryCard.getStyleClass().add("category-summary-tile");
+            categoryCard.getChildren().get(1).getStyleClass().add("category-count");
+            grid.add(categoryCard,i%3,i/3);
+            GridPane.setHgrow(categoryCard,Priority.ALWAYS);
         }
         card.getChildren().addAll(heading,grid);
         return card;
@@ -221,18 +288,38 @@ public class MainLayoutController {
     }
     private VBox statusChartCard() {
         PieChart chart=new PieChart(FXCollections.observableArrayList(
-            new PieChart.Data("Claimed",manager.countByStatus("Claimed")),
-            new PieChart.Data("Unclaimed",manager.countByStatus("Unclaimed"))));
-        chart.setTitle("Claimed vs. Unclaimed"); chart.setLabelsVisible(true); chart.setPrefHeight(290);
-        VBox card=new VBox(8,new Label("Claim Status"),chart); styleChartCard(card); VBox.setVgrow(chart,Priority.ALWAYS); return card;
+            new PieChart.Data("Claimed ("+manager.countByStatus("Claimed")+")",manager.countByStatus("Claimed")),
+            new PieChart.Data("Unclaimed ("+manager.countByStatus("Unclaimed")+")",manager.countByStatus("Unclaimed"))));
+        chart.setTitle("Claimed vs. Unclaimed");
+        chart.setLabelsVisible(true);
+        chart.setLegendVisible(true);
+        chart.setMinHeight(330);
+        chart.setPrefHeight(360);
+        VBox card=new VBox(8,new Label("Claim Status"),chart);
+        styleChartCard(card);
+        VBox.setVgrow(chart,Priority.ALWAYS);
+        return card;
     }
     private VBox categoryChartCard() {
-        CategoryAxis x=new CategoryAxis(); NumberAxis y=new NumberAxis(); y.setForceZeroInRange(true); y.setTickUnit(1);
-        BarChart<String,Number> chart=new BarChart<>(x,y); chart.setTitle("Items by Category"); chart.setLegendVisible(false); chart.setAnimated(false);
-        XYChart.Series<String,Number> series=new XYChart.Series<>();
-        for(String category:categories) series.getData().add(new XYChart.Data<>(category,manager.countByCategory(category)));
-        chart.getData().add(series); chart.setPrefHeight(290);
-        VBox card=new VBox(8,new Label("Category Breakdown"),chart); styleChartCard(card); VBox.setVgrow(chart,Priority.ALWAYS); return card;
+        NumberAxis x=new NumberAxis(); x.setForceZeroInRange(true); x.setTickUnit(1);
+        CategoryAxis y=new CategoryAxis();
+        y.setCategories(FXCollections.observableArrayList(categories));
+        BarChart<Number,String> chart=new BarChart<>(x,y);
+        chart.setTitle("Items by Category");
+        chart.setLegendVisible(false);
+        chart.setAnimated(false);
+        chart.setCategoryGap(8);
+        XYChart.Series<Number,String> series=new XYChart.Series<>();
+        for(String category:categories) {
+            series.getData().add(new XYChart.Data<>(manager.countByCategory(category),category));
+        }
+        chart.getData().add(series);
+        chart.setMinHeight(390);
+        chart.setPrefHeight(420);
+        VBox card=new VBox(8,new Label("Category Breakdown"),chart);
+        styleChartCard(card);
+        VBox.setVgrow(chart,Priority.ALWAYS);
+        return card;
     }
     private void styleChartCard(VBox card) {
         card.getStyleClass().add("page-card"); card.getChildren().get(0).getStyleClass().add("card-heading");
@@ -261,7 +348,10 @@ public class MainLayoutController {
     private VBox itemForm() {
         VBox form=new VBox(8); form.setPrefWidth(280); form.setMinWidth(255); form.getStyleClass().add("page-card");
         Label heading=new Label("Item Details"); heading.getStyleClass().add("card-heading");
-        idField=field("e.g. CC-009"); nameField=field("Item name or description");
+        idField=field("Automatically assigned");
+        idField.setEditable(false);
+        idField.setText(manager.getNextItemId());
+        nameField=field("Item name or description");
         categoryCombo=new ComboBox<>(); categoryCombo.getItems().setAll(categories); categoryCombo.setPromptText("Select category"); categoryCombo.setMaxWidth(Double.MAX_VALUE);
         locationField=field("Where was it found?"); datePicker=new DatePicker(LocalDate.now()); datePicker.setMaxWidth(Double.MAX_VALUE);
         statusCombo=new ComboBox<>(); statusCombo.getItems().setAll("Unclaimed","Claimed"); statusCombo.setPromptText("Select status"); statusCombo.setMaxWidth(Double.MAX_VALUE);
@@ -288,8 +378,6 @@ public class MainLayoutController {
         itemsTable.setItems(FXCollections.observableArrayList(manager.searchItems(itemSearch.getText(),"All Categories")));
     }
     private boolean validateForm() {
-        String id=idField.getText()==null?"":idField.getText().trim();
-        if(!id.matches("(?i)CC-\\d{3}")) { alert(Alert.AlertType.WARNING,"Invalid Item ID","Use the format CC-001."); return false; }
         if(nameField.getText().trim().isEmpty()||locationField.getText().trim().isEmpty()
             ||categoryCombo.getValue()==null||datePicker.getValue()==null||statusCombo.getValue()==null) {
             alert(Alert.AlertType.WARNING,"Incomplete Details","Complete all item details before saving."); return false;
@@ -299,11 +387,12 @@ public class MainLayoutController {
     }
     private void addItem() {
         if(!validateForm())return;
-        String id=idField.getText().trim().toUpperCase();
-        if(!manager.addItem(id,nameField.getText().trim(),categoryCombo.getValue(),locationField.getText().trim(),datePicker.getValue().toString(),statusCombo.getValue())) {
-            alert(Alert.AlertType.WARNING,"Unable to Add","The ID already exists or the 100-record limit has been reached."); return;
+        String id=manager.getNextItemId();
+        if(id.isEmpty()||!manager.addItem(id,nameField.getText().trim(),categoryCombo.getValue(),locationField.getText().trim(),datePicker.getValue().toString(),statusCombo.getValue())) {
+            alert(Alert.AlertType.WARNING,"Unable to Add","The 100-record limit has been reached or no item ID is available."); return;
         }
-        refreshItemsTable(); clearForm(); alert(Alert.AlertType.INFORMATION,"Item Added","The item was added successfully.");
+        refreshItemsTable(); clearForm();
+        alert(Alert.AlertType.INFORMATION,"Item Added","The item was added successfully.\\nAutomatically assigned ID: "+id);
     }
     private void updateItem() {
         if(!validateForm())return;
@@ -338,7 +427,7 @@ public class MainLayoutController {
         if(result.isPresent()&&result.get()==ButtonType.OK) { manager.deleteItem(id); refreshItemsTable(); clearForm(); }
     }
     private void clearForm() {
-        if(idField==null)return; idField.clear(); idField.setEditable(true); nameField.clear();
+        if(idField==null)return; idField.setText(manager.getNextItemId()); idField.setEditable(false); nameField.clear();
         categoryCombo.getSelectionModel().clearSelection(); locationField.clear(); datePicker.setValue(LocalDate.now());
         statusCombo.getSelectionModel().clearSelection();
         if(itemsTable!=null)itemsTable.getSelectionModel().clearSelection();
