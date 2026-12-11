@@ -214,7 +214,7 @@ public class MainLayoutController {
         filters.setAlignment(Pos.BOTTOM_LEFT);
         filters.getStyleClass().add("report-filter-bar");
 
-        VBox metrics=new VBox();
+        FlowPane metrics=new FlowPane(14,14);
         FlowPane charts=new FlowPane();
         charts.setHgap(16);
         charts.setVgap(16);
@@ -299,12 +299,12 @@ public class MainLayoutController {
         return true;
     }
 
-    private HBox reportMetricCards(LostItem[] items) {
+    private FlowPane reportMetricCards(LostItem[] items) {
         int claimed=0;
         for(LostItem item:items) if("Claimed".equalsIgnoreCase(item.getStatus())) claimed++;
         int unclaimed=items.length-claimed;
         double rate=items.length==0?0:claimed*100.0/items.length;
-        HBox cards=new HBox(14);
+        FlowPane cards=new FlowPane(14,14);
         cards.getStyleClass().add("report-metrics");
         cards.getChildren().addAll(
             metric("MATCHING REPORTS",String.valueOf(items.length),"metric-blue"),
@@ -371,19 +371,16 @@ public class MainLayoutController {
         card.getStyleClass().add("page-card");
         Label heading=new Label("Category Breakdown");
         heading.getStyleClass().add("card-heading");
-        GridPane grid=new GridPane();
-        grid.setHgap(12);
-        grid.setVgap(12);
+        FlowPane grid=new FlowPane(12,12);
+        grid.setPrefWrapLength(850);
         grid.setMaxWidth(Double.MAX_VALUE);
-        for(int i=0;i<categories.length;i++) {
+        for(String category:categories) {
             int count=0;
-            for(LostItem item:items) if(categories[i].equals(item.getCategory())) count++;
-            VBox tile=new VBox(6,new Label(categories[i]),new Label(String.valueOf(count)+" items"));
+            for(LostItem item:items) if(category.equals(item.getCategory())) count++;
+            VBox tile=new VBox(6,new Label(category),new Label(String.valueOf(count)+" items"));
             tile.getStyleClass().add("category-summary-tile");
             tile.getChildren().get(1).getStyleClass().add("category-count");
-            grid.add(tile,i%3,i/3);
-            GridPane.setHgrow(tile,Priority.ALWAYS);
-            GridPane.setFillWidth(tile,true);
+            grid.getChildren().add(tile);
         }
         card.getChildren().addAll(heading,grid);
         return card;
