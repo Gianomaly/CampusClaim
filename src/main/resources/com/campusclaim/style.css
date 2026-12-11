@@ -12,11 +12,22 @@
     -fx-background-radius: 18;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 28, 0.15, 0, 10);
 }
+.logo-mark {
+    -fx-background-color: linear-gradient(to bottom right, #0b2b58, #176bc0);
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(15,55,105,0.22), 9, 0.12, 0, 3);
+}
+.logo-shield { -fx-fill: #ffffff; }
 .brand-title {
     -fx-font-size: 29px;
     -fx-font-weight: bold;
     -fx-text-fill: #163a63;
-    -fx-letter-spacing: 1px;
+}
+.brand-tagline {
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3977c3;
+    -fx-letter-spacing: 1.6px;
 }
 .login-subtitle { -fx-font-size: 13px; -fx-text-fill: #718096; }
 .field-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34445a; }
@@ -92,6 +103,5 @@
     -fx-border-color: #e1e8f0; -fx-border-radius: 10;
     -fx-padding: 10 14 6 14;
 }
-.chart-title { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #52657d; }
+.chart-title { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #203b5c; }
 .chart { -fx-padding: 4; }
-.chart-title { -fx-text-fill: #203b5c; }
