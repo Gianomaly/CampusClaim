@@ -521,3 +521,45 @@
 .report-scroll .report-charts .chart {
     -fx-background-color: transparent;
 }
+
+
+/* Category Activity: explicit labels, counts, and readable progress bars */
+.report-scroll .category-activity-summary {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.report-scroll .category-activity-rows {
+    -fx-padding: 5 2 8 2;
+}
+.report-scroll .category-activity-name {
+    -fx-text-fill: #172b45;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.report-scroll .category-activity-count {
+    -fx-text-fill: #2367b1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.report-scroll .category-activity-bar {
+    -fx-accent: #347fc5;
+    -fx-control-inner-background: #e8eff7;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-pref-height: 12px;
+}
+.report-scroll .category-activity-bar > .track {
+    -fx-background-color: #e8eff7;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+}
+.report-scroll .category-activity-bar > .bar {
+    -fx-background-color: #347fc5;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 6px;
+}
+.report-scroll .category-activity-row {
+    -fx-padding: 2 0 2 0;
+}
