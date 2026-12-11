@@ -58,11 +58,6 @@ public class MainLayoutController {
         welcome.getChildren().addAll(greeting,message);
         page.getChildren().addAll(welcome,summaryCards());
 
-        HBox statusStrip=new HBox(14,
-            infoTile("AWAITING CLAIM",String.valueOf(manager.countByStatus("Unclaimed")),"status-waiting"),
-            infoTile("SUCCESSFULLY RETURNED",String.valueOf(manager.countByStatus("Claimed")),"status-returned"),
-            infoTile("TOTAL RECORDS",String.valueOf(manager.getItemCount()),"status-total"));
-        page.getChildren().add(statusStrip);
 
         VBox recent=recentItemsCard();
         VBox.setVgrow(recent,Priority.ALWAYS);
