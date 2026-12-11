@@ -138,3 +138,19 @@
 .metric-purple .metric-value { -fx-text-fill: #8060bd; }
 .settings-app-name { -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #2367b1; }
 .settings-note { -fx-text-fill: #9a6a20; -fx-background-color: #fff7e8; -fx-padding: 12; -fx-background-radius: 8; }
+
+/* Dashboard operations and claim register */
+.welcome-banner {
+ -fx-background-color: linear-gradient(to right,#173f70,#287fc4,#39a0d8);
+ -fx-background-radius: 13; -fx-padding: 20 24;
+}
+.welcome-banner-title { -fx-text-fill:white; -fx-font-size:21px; -fx-font-weight:bold; }
+.welcome-banner-text { -fx-text-fill:#e1f1ff; -fx-font-size:12px; }
+.activity-tile { -fx-background-color:white; -fx-background-radius:11; -fx-border-radius:11;
+ -fx-border-color:#dce7f3; -fx-padding:14 17; }
+.activity-label { -fx-font-size:10px; -fx-font-weight:bold; -fx-text-fill:#8291a4; }
+.activity-value { -fx-font-size:23px; -fx-font-weight:bold; }
+.status-waiting .activity-value { -fx-text-fill:#c17b19; }
+.status-returned .activity-value { -fx-text-fill:#16845b; }
+.status-total .activity-value { -fx-text-fill:#2367b1; }
+.category-count { -fx-font-weight:bold; -fx-text-fill:#2367b1; }
