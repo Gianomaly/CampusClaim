@@ -21,6 +21,14 @@ public class ItemManager {
         addItem("CC-006","White Wireless Earbuds","Electronics","Registrar's Office","2026-11-24","Unclaimed");
         addItem("CC-007","Green Water Bottle","Bottles & Food Containers","Administration Building","2026-11-25","Claimed");
         addItem("CC-008","Blue Umbrella","Umbrellas & Rain Gear","Campus Gate","2026-11-26","Unclaimed");
+
+        // Fictional claim details make the preloaded demo records look complete.
+        updateItem("CC-002","Student ID - Ana Reyes","IDs & Documents","Main Canteen","2026-11-19","Claimed",
+            "Ana Reyes","Nov 20, 2026 • 10:35 AM");
+        updateItem("CC-004","Introduction to Programming Book","Books & School Supplies","Computer Laboratory 1","2026-11-21","Claimed",
+            "Mark Villanueva","Nov 22, 2026 • 02:15 PM");
+        updateItem("CC-007","Green Water Bottle","Bottles & Food Containers","Administration Building","2026-11-25","Claimed",
+            "Carla Mendoza","Nov 27, 2026 • 09:40 AM");
     }
 
     public User authenticate(String username,String password) {
