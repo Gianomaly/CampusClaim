@@ -191,21 +191,21 @@ public class MainLayoutController {
         if(file==null) return;
 
         StringBuilder csv=new StringBuilder();
-        csv.append("CAMPUSCLAIM REPORT\\r\\n");
+        csv.append("CAMPUSCLAIM REPORT\r\n");
         csv.append("Generated On,").append(csvValue(LocalDateTime.now().format(
-            DateTimeFormatter.ofPattern("MMM dd, yyyy hh:mm a")))).append("\\r\\n\\r\\n");
-        csv.append("SUMMARY\\r\\nMetric,Value\\r\\n");
+            DateTimeFormatter.ofPattern("MMM dd, yyyy hh:mm a")))).append("\r\n\r\n");
+        csv.append("SUMMARY\r\nMetric,Value\r\n");
         int total=manager.getItemCount(),claimed=manager.countByStatus("Claimed");
-        csv.append("Total Reported,").append(total).append("\\r\\n");
-        csv.append("Claimed Items,").append(claimed).append("\\r\\n");
-        csv.append("Unclaimed Items,").append(manager.countByStatus("Unclaimed")).append("\\r\\n");
-        csv.append("Claim Rate,").append(String.format(java.util.Locale.US,"%.1f%%",total==0?0:claimed*100.0/total)).append("\\r\\n\\r\\n");
-        csv.append("CATEGORY BREAKDOWN\\r\\nCategory,Item Count\\r\\n");
+        csv.append("Total Reported,").append(total).append("\r\n");
+        csv.append("Claimed Items,").append(claimed).append("\r\n");
+        csv.append("Unclaimed Items,").append(manager.countByStatus("Unclaimed")).append("\r\n");
+        csv.append("Claim Rate,").append(String.format(java.util.Locale.US,"%.1f%%",total==0?0:claimed*100.0/total)).append("\r\n\r\n");
+        csv.append("CATEGORY BREAKDOWN\r\nCategory,Item Count\r\n");
         for(String category:categories) {
-            csv.append(csvValue(category)).append(",").append(manager.countByCategory(category)).append("\\r\\n");
+            csv.append(csvValue(category)).append(",").append(manager.countByCategory(category)).append("\r\n");
         }
-        csv.append("\\r\\nITEM REGISTER\\r\\n");
-        csv.append("Item ID,Item Name,Category,Location Found,Date Found,Status,Claimed By,Claimed At\\r\\n");
+        csv.append("\r\nITEM REGISTER\r\n");
+        csv.append("Item ID,Item Name,Category,Location Found,Date Found,Status,Claimed By,Claimed At\r\n");
         for(LostItem item:manager.getAllItems()) {
             csv.append(csvValue(item.getItemId())).append(",")
                 .append(csvValue(item.getItemName())).append(",")
@@ -214,10 +214,10 @@ public class MainLayoutController {
                 .append(csvValue(item.getDateFound())).append(",")
                 .append(csvValue(item.getStatus())).append(",")
                 .append(csvValue(item.getClaimedBy())).append(",")
-                .append(csvValue(item.getClaimedAt())).append("\\r\\n");
+                .append(csvValue(item.getClaimedAt())).append("\r\n");
         }
         try {
-            Files.writeString(Path.of(file.toURI()),"\\uFEFF"+csv,StandardCharsets.UTF_8);
+            Files.writeString(Path.of(file.toURI()),"\uFEFF"+csv,StandardCharsets.UTF_8);
             alert(Alert.AlertType.INFORMATION,"Report Downloaded","Your CampusClaim report was saved successfully.");
         } catch(IOException ex) {
             alert(Alert.AlertType.ERROR,"Export Failed","The report could not be saved. Please choose another location.");
@@ -392,7 +392,7 @@ public class MainLayoutController {
             alert(Alert.AlertType.WARNING,"Unable to Add","The 100-record limit has been reached or no item ID is available."); return;
         }
         refreshItemsTable(); clearForm();
-        alert(Alert.AlertType.INFORMATION,"Item Added","The item was added successfully.\\nAutomatically assigned ID: "+id);
+        alert(Alert.AlertType.INFORMATION,"Item Added","The item was added successfully.\nAutomatically assigned ID: "+id);
     }
     private void updateItem() {
         if(!validateForm())return;
