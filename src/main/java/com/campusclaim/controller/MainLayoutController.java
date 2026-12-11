@@ -523,10 +523,6 @@ public class MainLayoutController {
         VBox.setVgrow(chart,Priority.ALWAYS);
         return card;
     }
-    private void styleChartCard(VBox card) {
-        card.getStyleClass().add("page-card"); card.getChildren().get(0).getStyleClass().add("card-heading");
-        HBox.setHgrow(card,Priority.ALWAYS);
-    }
     private VBox recentItemsCard() {
         VBox card=new VBox(8); card.getStyleClass().add("page-card");
         Label heading=new Label("Recently Reported Items"); heading.getStyleClass().add("card-heading");
