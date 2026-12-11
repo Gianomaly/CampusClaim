@@ -223,9 +223,10 @@ public class MainLayoutController {
         metrics.setMaxWidth(Double.MAX_VALUE);
         metrics.getStyleClass().add("report-metrics");
 
-        HBox charts=new HBox(16);
-        charts.setAlignment(Pos.TOP_CENTER);
+        VBox charts=new VBox(16);
+        charts.setFillWidth(true);
         charts.setMaxWidth(Double.MAX_VALUE);
+        charts.getStyleClass().add("report-charts");
 
         VBox categoriesCard=new VBox();
         categoriesCard.setMaxWidth(Double.MAX_VALUE);
@@ -412,9 +413,13 @@ public class MainLayoutController {
         for(String category:categories) {
             int count=0;
             for(LostItem item:items) if(category.equals(item.getCategory())) count++;
-            VBox tile=new VBox(7,new Label(category),new Label(count+" "+(count==1?"item":"items")));
+            Label categoryName=new Label(category);
+            categoryName.getStyleClass().add("category-name");
+            categoryName.setWrapText(true);
+            Label categoryCount=new Label(count+" "+(count==1?"item":"items"));
+            categoryCount.getStyleClass().add("category-count");
+            VBox tile=new VBox(7,categoryName,categoryCount);
             tile.getStyleClass().add("category-summary-tile");
-            tile.getChildren().get(1).getStyleClass().add("category-count");
             tile.setMinWidth(175);
             tile.setPrefWidth(205);
             tile.setMaxWidth(250);
@@ -436,12 +441,15 @@ public class MainLayoutController {
         chart.setLabelsVisible(true);
         chart.setLegendVisible(true);
         chart.setAnimated(false);
-        chart.setMinSize(300,300);
-        chart.setPrefSize(440,360);
+        chart.setMinSize(360,360);
+        chart.setPrefSize(760,420);
         chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
+        chart.setStartAngle(90);
+        chart.setClockwise(true);
 
         VBox card=new VBox(10,new Label("Claim Status"),chart);
         styleChartCard(card);
+        card.setMinHeight(440);
         VBox.setVgrow(chart,Priority.ALWAYS);
         return card;
     }
@@ -450,8 +458,8 @@ public class MainLayoutController {
         NumberAxis x=new NumberAxis();
         x.setLabel("Number of Reports");
         x.setForceZeroInRange(true);
-        x.setTickUnit(1);
         x.setMinorTickVisible(false);
+        x.setTickLabelGap(8);
         CategoryAxis y=new CategoryAxis();
         y.setLabel("Item Category");
         y.setTickLabelGap(8);
@@ -460,10 +468,10 @@ public class MainLayoutController {
         chart.setTitle("Reports by Category");
         chart.setLegendVisible(false);
         chart.setAnimated(false);
-        chart.setCategoryGap(8);
-        chart.setBarGap(2);
-        chart.setMinSize(390,390);
-        chart.setPrefSize(560,440);
+        chart.setCategoryGap(7);
+        chart.setBarGap(3);
+        chart.setMinSize(520,560);
+        chart.setPrefSize(900,650);
         chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
 
         XYChart.Series<Number,String> series=new XYChart.Series<>();
@@ -476,6 +484,7 @@ public class MainLayoutController {
 
         VBox card=new VBox(10,new Label("Category Activity"),chart);
         styleChartCard(card);
+        card.setMinHeight(680);
         VBox.setVgrow(chart,Priority.ALWAYS);
         return card;
     }
@@ -483,6 +492,7 @@ public class MainLayoutController {
     private void styleChartCard(VBox card) {
         card.getStyleClass().add("page-card");
         card.getChildren().get(0).getStyleClass().add("card-heading");
+        card.getChildren().get(0).getStyleClass().add("report-chart-heading");
         card.setMinWidth(0);
         card.setPrefWidth(0);
         card.setMaxWidth(Double.MAX_VALUE);
