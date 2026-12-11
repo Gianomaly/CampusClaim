@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.campusclaim.controller.MainLayoutController" styleClass="app-shell">
+ <left><VBox prefWidth="235" spacing="10" styleClass="sidebar">
+  <padding><Insets top="24" right="15" bottom="20" left="15"/></padding>
+  <VBox alignment="CENTER_LEFT" spacing="8" styleClass="sidebar-brand">
+   <StackPane prefWidth="48" prefHeight="48" styleClass="logo-mark">
+    <SVGPath content="M24 3 L43 10 L42 29 Q38 42 24 46 Q10 42 6 29 L5 10 Z M15 24 L21 30 L34 17"
+     fill="TRANSPARENT" stroke="WHITE" strokeWidth="3" strokeLineCap="ROUND" strokeLineJoin="ROUND"/>
+   </StackPane>
+   <Label text="CampusClaim" styleClass="sidebar-title"/>
+   <Label text="FIND. VERIFY. RECLAIM." styleClass="sidebar-tagline"/>
+  </VBox>
+  <Label text="WORKSPACE" styleClass="sidebar-section"/>
+  <Button text="⌂   Dashboard" onAction="#showDashboard" styleClass="nav-button nav-active" maxWidth="Infinity"/>
+  <Button text="▣   Lost &amp; Found Items" onAction="#showItems" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button text="✓   Claim Management" onAction="#showClaims" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button text="▥   Reports &amp; Analytics" onAction="#showReports" styleClass="nav-button" maxWidth="Infinity"/>
+  <VBox VBox.vgrow="ALWAYS"/>
+  <Label text="SYSTEM" styleClass="sidebar-section"/>
+  <Button text="⚙   Settings" onAction="#showSettings" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button text="⇥   Logout" onAction="#handleLogout" styleClass="nav-button nav-logout" maxWidth="Infinity"/>
+  <Label text="CampusClaim • Desktop Edition" styleClass="sidebar-footer"/>
+ </VBox></left>
+ <top><BorderPane styleClass="app-topbar">
+  <left><VBox spacing="2"><padding><Insets top="17" right="24" bottom="14" left="26"/></padding>
+   <Label fx:id="pageTitle" text="Dashboard" styleClass="page-heading"/>
+   <Label fx:id="pageSubtitle" text="Campus lost and found overview" styleClass="page-subheading"/>
+  </VBox></left>
+  <right><Label fx:id="welcomeLabel" text="Welcome, Staff" styleClass="welcome-label"><BorderPane.margin><Insets right="28"/></BorderPane.margin></Label></right>
+ </BorderPane></top>
+ <center><StackPane fx:id="contentArea" styleClass="page-content"/></center>
+</BorderPane>
