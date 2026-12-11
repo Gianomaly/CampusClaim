@@ -19,13 +19,13 @@
    <Label text="FIND. VERIFY. RECLAIM." styleClass="sidebar-tagline"/>
   </VBox>
   <Label text="WORKSPACE" styleClass="sidebar-section"/>
-  <Button text="⌂   Dashboard" onAction="#showDashboard" styleClass="nav-button nav-active" maxWidth="Infinity"/>
-  <Button text="▣   Lost &amp; Found Items" onAction="#showItems" styleClass="nav-button" maxWidth="Infinity"/>
-  <Button text="✓   Claim Management" onAction="#showClaims" styleClass="nav-button" maxWidth="Infinity"/>
-  <Button text="▥   Reports &amp; Analytics" onAction="#showReports" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="dashboardNav" text="⌂   Dashboard" onAction="#showDashboard" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="itemsNav" text="▣   Lost &amp; Found Items" onAction="#showItems" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="claimsNav" text="✓   Claim Management" onAction="#showClaims" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="reportsNav" text="▥   Reports &amp; Analytics" onAction="#showReports" styleClass="nav-button" maxWidth="Infinity"/>
   <VBox VBox.vgrow="ALWAYS"/>
   <Label text="SYSTEM" styleClass="sidebar-section"/>
-  <Button text="⚙   Settings" onAction="#showSettings" styleClass="nav-button" maxWidth="Infinity"/>
+  <Button fx:id="settingsNav" text="⚙   Settings" onAction="#showSettings" styleClass="nav-button" maxWidth="Infinity"/>
   <Button text="⇥   Logout" onAction="#handleLogout" styleClass="nav-button nav-logout" maxWidth="Infinity"/>
   <Label text="CampusClaim • Desktop Edition" styleClass="sidebar-footer"/>
  </VBox></left>
