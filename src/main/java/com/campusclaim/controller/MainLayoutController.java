@@ -206,7 +206,7 @@ public class MainLayoutController {
 
         Button reset=new Button("Reset Filters");
         reset.getStyleClass().add("secondary-button");
-        HBox filters=new HBox(10,
+        FlowPane filters=new FlowPane(10,10,
             filterField("CATEGORY",categoryFilter),
             filterField("STATUS",statusFilter),
             filterField("FROM",fromDate),
@@ -385,7 +385,6 @@ public class MainLayoutController {
             GridPane.setHgrow(tile,Priority.ALWAYS);
             GridPane.setFillWidth(tile,true);
         }
-        for(int col=0;col<3;col++) ColumnConstraints cc=new ColumnConstraints();
         card.getChildren().addAll(heading,grid);
         return card;
     }
