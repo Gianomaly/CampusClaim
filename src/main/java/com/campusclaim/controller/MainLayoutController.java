@@ -463,60 +463,71 @@ public class MainLayoutController {
     }
 
     private VBox categoryChartCard(LostItem[] items) {
-        NumberAxis x=new NumberAxis();
-        x.setLabel("Number of Reports");
-        x.setForceZeroInRange(true);
-        x.setMinorTickVisible(false);
-        x.setTickUnit(1);
-        CategoryAxis y=new CategoryAxis();
-        y.setLabel("Item Category");
-        y.setTickLabelGap(8);
+        // Use explicit JavaFX controls instead of Chart nodes so every category,
+        // including categories with zero reports, always has a visible name and count.
+        VBox rows = new VBox(11);
+        rows.getStyleClass().add("category-activity-rows");
 
-        BarChart<Number,String> chart=new BarChart<>(x,y);
-        chart.setTitle("Reports by Category");
-        chart.setLegendVisible(false);
-        chart.setAnimated(false);
-        chart.setCategoryGap(8);
-        chart.setBarGap(2);
-        chart.setMinSize(420,500);
-        chart.setPrefSize(620,560);
-        chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
+        int[] counts = new int[categories.length];
+        int totalReports = 0;
+        int activeCategories = 0;
+        int maxCount = 1;
 
-        XYChart.Series<Number,String> series=new XYChart.Series<>();
-        series.setName("Number of Reports");
-        for(String category:categories) {
-            int count=0;
-            for(LostItem item:items) if(category.equals(item.getCategory())) count++;
-            series.getData().add(new XYChart.Data<>(count,category));
-        }
-        chart.getData().add(series);
-
-        // Show the exact value at the end of every bar, including zero-count categories.
-        chart.setHorizontalGridLinesVisible(true);
-        chart.setVerticalGridLinesVisible(false);
-        chart.setAlternativeRowFillVisible(false);
-        chart.setAlternativeColumnFillVisible(false);
-        chart.getData().get(0).getData().forEach(data ->
-            data.nodeProperty().addListener((obs,oldNode,newNode)->{
-                if(newNode!=null) {
-                    StackPane bar=(StackPane)newNode;
-                    Tooltip.install(bar,new Tooltip(data.getYValue()+": "+data.getXValue().intValue()+" reports"));
-                    Label valueLabel=new Label(String.valueOf(data.getXValue().intValue()));
-                    valueLabel.getStyleClass().add("bar-value-label");
-                    valueLabel.setMouseTransparent(true);
-                    bar.getChildren().add(valueLabel);
-                    StackPane.setAlignment(valueLabel,Pos.CENTER_RIGHT);
-                    valueLabel.setTranslateX(28);
+        for (LostItem item : items) {
+            if (item == null) continue;
+            totalReports++;
+            for (int i = 0; i < categories.length; i++) {
+                if (categories[i].equals(item.getCategory())) {
+                    counts[i]++;
+                    break;
                 }
-            }));
+            }
+        }
 
-        VBox card=new VBox(10,new Label("Category Activity"),chart);
+        for (int count : counts) {
+            if (count > 0) activeCategories++;
+            if (count > maxCount) maxCount = count;
+        }
+
+        Label summary = new Label(totalReports + " total reports  •  "
+                + activeCategories + " active categories  •  "
+                + categories.length + " categories tracked");
+        summary.getStyleClass().add("category-activity-summary");
+        summary.setWrapText(true);
+
+        for (int i = 0; i < categories.length; i++) {
+            Label name = new Label(categories[i]);
+            name.getStyleClass().add("category-activity-name");
+            name.setWrapText(true);
+            name.setMaxWidth(Double.MAX_VALUE);
+
+            Label count = new Label(counts[i] + (counts[i] == 1 ? " report" : " reports"));
+            count.getStyleClass().add("category-activity-count");
+            count.setMinWidth(78);
+            count.setAlignment(Pos.CENTER_RIGHT);
+
+            HBox labels = new HBox(8, name, count);
+            labels.setAlignment(Pos.CENTER_LEFT);
+            HBox.setHgrow(name, Priority.ALWAYS);
+
+            ProgressBar bar = new ProgressBar((double) counts[i] / maxCount);
+            bar.getStyleClass().add("category-activity-bar");
+            bar.setMaxWidth(Double.MAX_VALUE);
+            bar.setPrefHeight(12);
+            bar.setMinHeight(12);
+
+            VBox row = new VBox(5, labels, bar);
+            row.getStyleClass().add("category-activity-row");
+            rows.getChildren().add(row);
+        }
+
+        VBox card = new VBox(10, new Label("Category Activity"), summary, rows);
         styleChartCard(card);
         card.setMinWidth(0);
         card.setPrefWidth(0);
-        HBox.setHgrow(card,Priority.ALWAYS);
         card.setMinHeight(560);
-        VBox.setVgrow(chart,Priority.ALWAYS);
+        HBox.setHgrow(card, Priority.ALWAYS);
+        VBox.setVgrow(rows, Priority.ALWAYS);
         return card;
     }
 
