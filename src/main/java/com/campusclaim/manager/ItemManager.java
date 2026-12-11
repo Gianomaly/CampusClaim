@@ -91,6 +91,14 @@ public class ItemManager {
         for(int i=index;i<itemCount-1;i++) items[i]=items[i+1];
         items[--itemCount]=null; return true;
     }
+    /** Returns the first available sequential ID for a new report. */
+    public String getNextItemId() {
+        for(int number=1;number<=999;number++) {
+            String candidate=String.format("CC-%03d",number);
+            if(!itemExists(candidate)) return candidate;
+        }
+        return "";
+    }
     public boolean itemExists(String id){return findItemIndex(id)!=-1;}
     private int findItemIndex(String id) {
         if(id==null)return -1;
