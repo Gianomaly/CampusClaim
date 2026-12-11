@@ -18,14 +18,14 @@ public class ItemManager {
         users[2] = new User("staff2", "staff123", "Juan Dela Cruz");
 
         // Eight sample reports make the dashboard useful immediately.
-        addItem("CC-001", "Black Android Phone", "Gadgets", "University Library", "2026-11-18", "Unclaimed");
-        addItem("CC-002", "Student ID - Ana Reyes", "IDs/Wallets", "Main Canteen", "2026-11-19", "Claimed");
-        addItem("CC-003", "Blue Stainless Tumbler", "Tumblers", "Science Building, Room 204", "2026-11-20", "Unclaimed");
-        addItem("CC-004", "Introduction to Programming Book", "Books", "Computer Laboratory 1", "2026-11-21", "Claimed");
-        addItem("CC-005", "Brown Leather Wallet", "IDs/Wallets", "Covered Court", "2026-11-22", "Unclaimed");
-        addItem("CC-006", "White Wireless Earbuds", "Gadgets", "Registrar's Office", "2026-11-24", "Unclaimed");
-        addItem("CC-007", "Green Water Bottle", "Tumblers", "Administration Building", "2026-11-25", "Claimed");
-        addItem("CC-008", "Blue Umbrella", "Others", "Campus Gate", "2026-11-26", "Unclaimed");
+        addItem("CC-001", "Black Android Phone", "Electronics", "University Library", "2026-11-18", "Unclaimed");
+        addItem("CC-002", "Student ID - Ana Reyes", "IDs & Documents", "Main Canteen", "2026-11-19", "Claimed");
+        addItem("CC-003", "Waterproof Stainless Bottle", "Bottles & Food Containers", "Science Building, Room 204", "2026-11-20", "Unclaimed");
+        addItem("CC-004", "Introduction to Programming Book", "Books & School Supplies", "Computer Laboratory 1", "2026-11-21", "Claimed");
+        addItem("CC-005", "Brown Leather Wallet", "Wallets & Bags", "Covered Court", "2026-11-22", "Unclaimed");
+        addItem("CC-006", "White Wireless Earbuds", "Electronics", "Registrar's Office", "2026-11-24", "Unclaimed");
+        addItem("CC-007", "Green Water Bottle", "Bottles & Food Containers", "Administration Building", "2026-11-25", "Claimed");
+        addItem("CC-008", "Blue Umbrella", "Umbrellas & Rain Gear", "Campus Gate", "2026-11-26", "Unclaimed");
     }
 
     public User authenticate(String username, String password) {
