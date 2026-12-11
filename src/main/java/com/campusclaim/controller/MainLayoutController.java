@@ -226,7 +226,7 @@ public class MainLayoutController {
 
     private String csvValue(String value) {
         String safe=value==null?"":value;
-        return "\\\""+safe.replace("\\\"","\\\"\\\"")+"\\\"";
+        return "\""+safe.replace("\"","\"\"")+"\"";
     }
 
     private VBox categorySummaryCard() {
