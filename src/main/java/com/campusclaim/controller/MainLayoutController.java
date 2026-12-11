@@ -54,7 +54,11 @@ public class MainLayoutController {
         itemSearch.getStyleClass().add("input-field"); HBox.setHgrow(itemSearch,Priority.ALWAYS);
         itemSearch.textProperty().addListener((obs,oldValue,newValue)->refreshItemsTable());
         heading.getChildren().addAll(title,itemSearch); page.getChildren().add(heading);
-        itemsTable=createItemsTable(); VBox.setVgrow(itemsTable,Priority.ALWAYS);
+        itemsTable=createItemsTable();
+        itemsTable.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, selectedItem) -> {
+            if (selectedItem != null) loadSelectedItem(selectedItem);
+        });
+        VBox.setVgrow(itemsTable,Priority.ALWAYS);
         HBox body=new HBox(18,itemsTable,itemForm()); HBox.setHgrow(itemsTable,Priority.ALWAYS);
         page.getChildren().add(body); refreshItemsTable();
         showPage("Lost & Found Items","Add, search, update and manage reported belongings",page);
@@ -175,6 +179,17 @@ public class MainLayoutController {
     private Button action(String text,String style,Runnable task) {
         Button b=new Button(text); b.getStyleClass().add(style); b.setMaxWidth(Double.MAX_VALUE); b.setOnAction(e->task.run()); return b;
     }
+    private void loadSelectedItem(LostItem item) {
+        idField.setText(item.getItemId());
+        idField.setEditable(false);
+        nameField.setText(item.getItemName());
+        categoryCombo.setValue(item.getCategory());
+        locationField.setText(item.getLocationFound());
+        try { datePicker.setValue(LocalDate.parse(item.getDateFound())); }
+        catch (Exception exception) { datePicker.setValue(null); }
+        statusCombo.setValue(item.getStatus());
+    }
+
     private void refreshItemsTable() {
         if(itemsTable==null)return;
         itemsTable.setItems(FXCollections.observableArrayList(manager.searchItems(itemSearch.getText(),"All Categories")));
