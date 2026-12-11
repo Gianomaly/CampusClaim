@@ -505,3 +505,19 @@
     -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
+
+
+/* Reports: distinguish category counts from black category titles */
+.report-scroll .category-summary-tile .category-count {
+    -fx-text-fill: #2367b1;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.report-scroll .bar-value-label {
+    -fx-text-fill: #173b63;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.report-scroll .report-charts .chart {
+    -fx-background-color: transparent;
+}
