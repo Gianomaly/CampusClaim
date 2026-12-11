@@ -433,10 +433,17 @@ public class MainLayoutController {
         int claimed=0;
         for(LostItem item:items) if("Claimed".equalsIgnoreCase(item.getStatus())) claimed++;
         int unclaimed=items.length-claimed;
+        double claimedPercent=items.length==0?0:claimed*100.0/items.length;
+        double unclaimedPercent=items.length==0?0:unclaimed*100.0/items.length;
 
         PieChart chart=new PieChart();
-        if(claimed>0) chart.getData().add(new PieChart.Data("Claimed",claimed));
-        if(unclaimed>0) chart.getData().add(new PieChart.Data("Awaiting Claim",unclaimed));
+        if(claimed>0) chart.getData().add(new PieChart.Data(
+            String.format(java.util.Locale.US,"Claimed: %d (%.1f%%)",claimed,claimedPercent),claimed));
+        if(unclaimed>0) chart.getData().add(new PieChart.Data(
+            String.format(java.util.Locale.US,"Awaiting Claim: %d (%.1f%%)",unclaimed,unclaimedPercent),unclaimed));
+        if(items.length==0) {
+            chart.getData().add(new PieChart.Data("No matching reports",1));
+        }
         chart.setTitle("Claim Outcomes");
         chart.setLabelsVisible(true);
         chart.setLegendVisible(true);
@@ -460,25 +467,29 @@ public class MainLayoutController {
         x.setForceZeroInRange(true);
         x.setMinorTickVisible(false);
         x.setTickLabelGap(8);
+        x.setTickUnit(1);
         CategoryAxis y=new CategoryAxis();
         y.setLabel("Item Category");
         y.setTickLabelGap(8);
+        y.setTickLabelRotation(0);
 
         BarChart<Number,String> chart=new BarChart<>(x,y);
         chart.setTitle("Reports by Category");
         chart.setLegendVisible(false);
         chart.setAnimated(false);
-        chart.setCategoryGap(7);
+        chart.setCategoryGap(9);
         chart.setBarGap(3);
         chart.setMinSize(520,560);
         chart.setPrefSize(900,650);
         chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
 
         XYChart.Series<Number,String> series=new XYChart.Series<>();
+        series.setName("Matching Reports");
         for(String category:categories) {
             int count=0;
             for(LostItem item:items) if(category.equals(item.getCategory())) count++;
-            series.getData().add(new XYChart.Data<>(count,category));
+            // Put the exact count beside each category name so zero-count categories remain explicit.
+            series.getData().add(new XYChart.Data<>(count,category+"  ("+count+")"));
         }
         chart.getData().add(series);
 
