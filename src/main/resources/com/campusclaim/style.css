@@ -105,3 +105,35 @@
 }
 .chart-title { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #203b5c; }
 .chart { -fx-padding: 4; }
+
+/* Dashboard summary cards */
+.summary-cards { -fx-alignment: CENTER; }
+.summary-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e8f0;
+    -fx-border-radius: 10;
+    -fx-padding: 13 16;
+    -fx-min-height: 82;
+}
+.summary-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8291a4;
+}
+.summary-value {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #173b63;
+}
+.claimed-value { -fx-text-fill: #16845b; }
+.unclaimed-value { -fx-text-fill: #c17b19; }
+.rate-value { -fx-text-fill: #2367b1; }
+.items-table .table-cell.status-claimed {
+    -fx-text-fill: #16845b;
+    -fx-font-weight: bold;
+}
+.items-table .table-cell.status-unclaimed {
+    -fx-text-fill: #b7791f;
+    -fx-font-weight: bold;
+}
