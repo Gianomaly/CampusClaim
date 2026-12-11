@@ -482,3 +482,26 @@
     -fx-stroke: #cbd5e1;
     -fx-stroke-width: 1px;
 }
+
+
+/* Final visibility fix for report category names and chart content */
+.report-scroll .category-summary-tile .category-name {
+    -fx-text-fill: #000000;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+.report-scroll .category-summary-tile .category-count {
+    -fx-text-fill: #000000;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.report-scroll .chart-content .axis .tick-label,
+.report-scroll .chart-legend-item .label,
+.report-scroll .chart-pie-label {
+    -fx-text-fill: #000000;
+    -fx-fill: #000000;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
