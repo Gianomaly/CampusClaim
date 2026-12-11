@@ -4,14 +4,33 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.SVGPath?>
 
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.campusclaim.controller.LoginController" styleClass="login-root">
     <VBox alignment="CENTER" maxWidth="430" spacing="16" styleClass="login-card">
-        <padding><Insets top="42" right="42" bottom="42" left="42"/></padding>
-        <Label text="CAMPUSCLAIM" styleClass="brand-title"/>
+        <padding><Insets top="38" right="42" bottom="38" left="42"/></padding>
+        <HBox alignment="CENTER" spacing="13">
+            <StackPane prefWidth="64" prefHeight="64" styleClass="logo-mark">
+                <SVGPath content="M32 3 L56 12 L54 37 Q50 53 32 62 Q14 53 10 37 L8 12 Z"
+                         styleClass="logo-shield"/>
+                <SVGPath content="M19 32 L28 41 L45 22" fill="TRANSPARENT"
+                         stroke="WHITE" strokeWidth="4" strokeLineCap="ROUND" strokeLineJoin="ROUND"/>
+                <Circle centerX="45" centerY="43" radius="8" fill="TRANSPARENT"
+                        stroke="WHITE" strokeWidth="3"/>
+                <Line startX="51" startY="49" endX="59" endY="57"
+                      stroke="WHITE" strokeWidth="4" strokeLineCap="ROUND"/>
+            </StackPane>
+            <VBox spacing="2" alignment="CENTER_LEFT">
+                <Label text="CampusClaim" styleClass="brand-title"/>
+                <Label text="FIND. VERIFY. RECLAIM." styleClass="brand-tagline"/>
+            </VBox>
+        </HBox>
         <Label text="Campus Lost &amp; Found Management" styleClass="login-subtitle"/>
         <VBox spacing="7">
             <Label text="Username" styleClass="field-label"/>
