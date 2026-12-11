@@ -137,7 +137,7 @@ public class MainLayoutController {
         }
         TextInputDialog dialog=new TextInputDialog();
         dialog.setTitle("Record Item Claim");
-        dialog.setHeaderText("Who is claiming ""+selected.getItemName()+""?");
+        dialog.setHeaderText("Who is claiming \"" + selected.getItemName() + "\"?");
         dialog.setContentText("Claimant's full name:");
         Optional<String> result=dialog.showAndWait();
         if(result.isEmpty()) return;
