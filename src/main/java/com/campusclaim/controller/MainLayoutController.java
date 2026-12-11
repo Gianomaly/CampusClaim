@@ -223,8 +223,9 @@ public class MainLayoutController {
         metrics.setMaxWidth(Double.MAX_VALUE);
         metrics.getStyleClass().add("report-metrics");
 
-        VBox charts=new VBox(16);
-        charts.setFillWidth(true);
+        HBox charts=new HBox(16);
+        charts.setAlignment(Pos.TOP_CENTER);
+        charts.setFillHeight(true);
         charts.setMaxWidth(Double.MAX_VALUE);
         charts.getStyleClass().add("report-charts");
 
@@ -466,36 +467,57 @@ public class MainLayoutController {
         x.setLabel("Number of Reports");
         x.setForceZeroInRange(true);
         x.setMinorTickVisible(false);
-        x.setTickLabelGap(8);
         x.setTickUnit(1);
         CategoryAxis y=new CategoryAxis();
         y.setLabel("Item Category");
         y.setTickLabelGap(8);
-        y.setTickLabelRotation(0);
 
         BarChart<Number,String> chart=new BarChart<>(x,y);
         chart.setTitle("Reports by Category");
         chart.setLegendVisible(false);
         chart.setAnimated(false);
-        chart.setCategoryGap(9);
-        chart.setBarGap(3);
-        chart.setMinSize(520,560);
-        chart.setPrefSize(900,650);
+        chart.setCategoryGap(8);
+        chart.setBarGap(2);
+        chart.setMinSize(420,500);
+        chart.setPrefSize(620,560);
         chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
 
         XYChart.Series<Number,String> series=new XYChart.Series<>();
-        series.setName("Matching Reports");
+        series.setName("Number of Reports");
         for(String category:categories) {
             int count=0;
             for(LostItem item:items) if(category.equals(item.getCategory())) count++;
-            // Put the exact count beside each category name so zero-count categories remain explicit.
-            series.getData().add(new XYChart.Data<>(count,category+"  ("+count+")"));
+            series.getData().add(new XYChart.Data<>(count,category));
         }
         chart.getData().add(series);
 
+        // Show the exact value at the end of every bar, including zero-count categories.
+        chart.setHorizontalGridLinesVisible(true);
+        chart.setVerticalGridLinesVisible(false);
+        chart.setAlternativeRowFillVisible(false);
+        chart.setAlternativeColumnFillVisible(false);
+        chart.getXAxis().setTickLabelFormatter(new NumberAxis.DefaultFormatter(x) {
+            @Override public String toString(Number value) {
+                return value==null ? "" : String.valueOf(value.intValue());
+            }
+        });
+        chart.getData().get(0).getData().forEach(data -> {
+            Label valueLabel=new Label(String.valueOf(data.getXValue().intValue()));
+            valueLabel.getStyleClass().add("bar-value-label");
+            data.nodeProperty().addListener((obs,oldNode,newNode)->{
+                if(newNode!=null) {
+                    StackPane bar=(StackPane)newNode;
+                    Tooltip.install(bar,new Tooltip(data.getYValue()+": "+data.getXValue().intValue()+" reports"));
+                }
+            });
+        });
+
         VBox card=new VBox(10,new Label("Category Activity"),chart);
         styleChartCard(card);
-        card.setMinHeight(680);
+        card.setMinWidth(0);
+        card.setPrefWidth(0);
+        HBox.setHgrow(card,Priority.ALWAYS);
+        card.setMinHeight(560);
         VBox.setVgrow(chart,Priority.ALWAYS);
         return card;
     }
