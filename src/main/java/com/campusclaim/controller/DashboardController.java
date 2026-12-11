@@ -15,6 +15,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -30,6 +31,10 @@ public class DashboardController {
     private final ObservableList<LostItem> tableItems = FXCollections.observableArrayList();
 
     @FXML private Label welcomeLabel;
+    @FXML private Label totalItemsValue;
+    @FXML private Label claimedItemsValue;
+    @FXML private Label unclaimedItemsValue;
+    @FXML private Label claimRateValue;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> filterCategoryCombo;
     @FXML private TableView<LostItem> itemsTable;
@@ -60,6 +65,20 @@ public class DashboardController {
         locationColumn.setCellValueFactory(new PropertyValueFactory<>("locationFound"));
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("dateFound"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        statusColumn.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                getStyleClass().removeAll("status-claimed", "status-unclaimed");
+                if (empty || status == null) {
+                    setText(null);
+                } else {
+                    setText(status);
+                    getStyleClass().add(status.equalsIgnoreCase("Claimed")
+                            ? "status-claimed" : "status-unclaimed");
+                }
+            }
+        });
 
         categoryCombo.getItems().setAll(categories);
         statusCombo.getItems().setAll("Unclaimed", "Claimed");
@@ -81,6 +100,7 @@ public class DashboardController {
 
         refreshTable();
         refreshCharts();
+        refreshSummaryCards();
     }
 
     public void setStaffName(String staffName) {
@@ -104,6 +124,18 @@ public class DashboardController {
     private void refreshTable() {
         LostItem[] results = manager.searchItems(searchField.getText(), filterCategoryCombo.getValue());
         tableItems.setAll(results);
+    }
+
+    private void refreshSummaryCards() {
+        int total = manager.getItemCount();
+        int claimed = manager.countByStatus("Claimed");
+        int unclaimed = manager.countByStatus("Unclaimed");
+        double claimRate = total == 0 ? 0 : (claimed * 100.0) / total;
+
+        totalItemsValue.setText(String.valueOf(total));
+        claimedItemsValue.setText(String.valueOf(claimed));
+        unclaimedItemsValue.setText(String.valueOf(unclaimed));
+        claimRateValue.setText(String.format("%.1f%%", claimRate));
     }
 
     private void refreshCharts() {
@@ -254,6 +286,7 @@ public class DashboardController {
     private void refreshAfterChange() {
         refreshTable();
         refreshCharts();
+        refreshSummaryCards();
     }
 
     @FXML
