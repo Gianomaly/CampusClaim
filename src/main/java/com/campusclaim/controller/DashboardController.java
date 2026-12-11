@@ -121,30 +121,69 @@ public class DashboardController {
         categoryBarChart.getData().setAll(series);
     }
 
-    private boolean validateForm(boolean requireId) {
-        if (requireId && idField.getText().trim().isEmpty()) {
+    private boolean validateForm() {
+        String id = idField.getText() == null ? "" : idField.getText().trim();
+        if (id.isEmpty()) {
             showAlert(Alert.AlertType.WARNING, "Missing Item ID", "Please enter an item ID.");
+            idField.requestFocus();
             return false;
         }
-        if (nameField.getText().trim().isEmpty()
-                || locationField.getText().trim().isEmpty()
-                || categoryCombo.getValue() == null
-                || datePicker.getValue() == null
-                || statusCombo.getValue() == null) {
-            showAlert(Alert.AlertType.WARNING, "Incomplete Form",
-                    "Please complete the name, category, location, date, and status fields.");
+
+        if (!id.matches("(?i)CC-\\d{3}")) {
+            showAlert(Alert.AlertType.WARNING, "Invalid Item ID",
+                    "Use the format CC-001 (CC followed by a hyphen and three digits).");
+            idField.requestFocus();
             return false;
         }
+
+        if (nameField.getText() == null || nameField.getText().trim().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Missing Item Name", "Please enter the item's name or description.");
+            nameField.requestFocus();
+            return false;
+        }
+
+        if (locationField.getText() == null || locationField.getText().trim().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Missing Location", "Please enter where the item was found.");
+            locationField.requestFocus();
+            return false;
+        }
+
+        if (categoryCombo.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING, "Missing Category", "Please select an item category.");
+            categoryCombo.requestFocus();
+            return false;
+        }
+
+        if (datePicker.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING, "Missing Date", "Please select the date the item was found.");
+            datePicker.requestFocus();
+            return false;
+        }
+
+        if (datePicker.getValue().isAfter(LocalDate.now())) {
+            showAlert(Alert.AlertType.WARNING, "Invalid Date",
+                    "The date found cannot be in the future. Please select today or an earlier date.");
+            datePicker.requestFocus();
+            return false;
+        }
+
+        if (statusCombo.getValue() == null) {
+            showAlert(Alert.AlertType.WARNING, "Missing Status", "Please select whether the item is claimed or unclaimed.");
+            statusCombo.requestFocus();
+            return false;
+        }
+
         return true;
     }
 
     @FXML
     private void handleAdd() {
-        if (!validateForm(true)) return;
+        if (!validateForm()) return;
 
-        String id = idField.getText().trim();
+        String id = idField.getText().trim().toUpperCase();
         if (manager.itemExists(id)) {
             showAlert(Alert.AlertType.WARNING, "Duplicate Item ID", "That item ID already exists. Please use a unique ID.");
+            idField.requestFocus();
             return;
         }
 
@@ -161,7 +200,7 @@ public class DashboardController {
 
     @FXML
     private void handleUpdate() {
-        if (!validateForm(true)) return;
+        if (!validateForm()) return;
         String id = idField.getText().trim();
         if (!manager.itemExists(id)) {
             showAlert(Alert.AlertType.WARNING, "Item Not Found", "Select an existing record before updating it.");
