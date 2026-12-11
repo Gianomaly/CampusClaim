@@ -338,3 +338,85 @@
 .report-scroll .button:disabled {
     -fx-opacity: 0.5;
 }
+
+
+/* High-contrast typography for Reports & Analytics charts and category tiles */
+.report-scroll .chart-title {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #173b63;
+}
+.report-scroll .axis-label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #294968;
+}
+.report-scroll .axis .tick-label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #344b63;
+}
+.report-scroll .chart-legend {
+    -fx-padding: 8 4 4 4;
+}
+.report-scroll .chart-legend-item {
+    -fx-text-fill: #243e59;
+}
+.report-scroll .chart-legend-item .label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243e59;
+}
+.report-scroll .chart-pie-label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-fill: #17324d;
+    -fx-text-fill: #17324d;
+}
+.report-scroll .chart-pie-label-line {
+    -fx-stroke: #536b84;
+    -fx-stroke-width: 1.3px;
+}
+.report-scroll .chart-plot-background {
+    -fx-background-color: #ffffff;
+}
+.report-scroll .chart-vertical-grid-lines,
+.report-scroll .chart-horizontal-grid-lines {
+    -fx-stroke: #d9e3ee;
+    -fx-stroke-width: 1px;
+}
+.report-scroll .category-summary-tile {
+    -fx-background-color: #f0f5fb;
+    -fx-border-color: #cbd9e8;
+    -fx-border-width: 1px;
+}
+.report-scroll .category-summary-tile .label:first-child {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243e59;
+}
+.report-scroll .category-summary-tile .category-count {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #145da0;
+}
+.report-scroll .category-summary-tile:hover {
+    -fx-background-color: #e5effa;
+    -fx-border-color: #8eb5dc;
+}
+.report-scroll .card-heading {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #173b63;
+}
+.report-scroll .helper-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #53677f;
+}
