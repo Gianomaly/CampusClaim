@@ -226,6 +226,7 @@ public class MainLayoutController {
         Runnable refresh=()->{
             if(fromDate.getValue()!=null&&toDate.getValue()!=null&&fromDate.getValue().isAfter(toDate.getValue())) {
                 resultCount.setText("The start date must be on or before the end date.");
+                export.setDisable(true);
                 return;
             }
             LostItem[] filtered=filterReportItems(categoryFilter.getValue(),statusFilter.getValue(),
@@ -322,6 +323,9 @@ public class MainLayoutController {
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Report (*.csv)","*.csv"));
         java.io.File file=chooser.showSaveDialog(contentArea.getScene().getWindow());
         if(file==null) return;
+        if(!file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".csv")) {
+            file=new java.io.File(file.getParentFile(),file.getName()+".csv");
+        }
 
         StringBuilder csv=new StringBuilder();
         csv.append("CAMPUSCLAIM REPORT\r\n");
