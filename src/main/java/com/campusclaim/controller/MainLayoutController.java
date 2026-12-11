@@ -64,7 +64,8 @@ public class MainLayoutController {
     }
 
     /** Dashboard is an operational landing page, not a duplicate analytics report. */
-    @FXML private void showDashboard() {\n        setActiveNavigation(dashboardNav);
+    @FXML private void showDashboard() {
+        setActiveNavigation(dashboardNav);
         VBox page=pageContainer();
         VBox welcome=new VBox(7);
         welcome.getStyleClass().add("welcome-banner");
@@ -82,7 +83,8 @@ public class MainLayoutController {
         showPage("Dashboard","Daily operations and recent campus activity",page);
     }
 
-    @FXML private void showItems() {\n        setActiveNavigation(itemsNav);
+    @FXML private void showItems() {
+        setActiveNavigation(itemsNav);
         VBox page=pageContainer(); HBox heading=new HBox(12); heading.setAlignment(Pos.CENTER_LEFT);
         Label title=new Label("Reported Items"); title.getStyleClass().add("section-title");
         itemSearch=new TextField(); itemSearch.setPromptText("Search by ID, name, category, location or date...");
@@ -99,7 +101,8 @@ public class MainLayoutController {
         showPage("Lost & Found Items","Add, search, update and manage reported belongings",page);
     }
 
-    @FXML private void showClaims() {\n        setActiveNavigation(claimsNav);
+    @FXML private void showClaims() {
+        setActiveNavigation(claimsNav);
         VBox page=pageContainer();
         page.getChildren().add(section("Claim Register","Every claim is recorded with the claimant's name and the exact date and time."));
         ComboBox<String> filter=new ComboBox<>();
@@ -169,7 +172,8 @@ public class MainLayoutController {
     }
 
     /** Analytics is reserved for visual and category-based analysis. */
-    @FXML private void showReports() {\n        setActiveNavigation(reportsNav);
+    @FXML private void showReports() {
+        setActiveNavigation(reportsNav);
         VBox page=pageContainer();
         HBox heading=new HBox(14);
         heading.setAlignment(Pos.CENTER_LEFT);
@@ -258,7 +262,8 @@ public class MainLayoutController {
         return card;
     }
 
-    @FXML private void showSettings() {\n        setActiveNavigation(settingsNav);
+    @FXML private void showSettings() {
+        setActiveNavigation(settingsNav);
         VBox page=pageContainer(),card=new VBox(14); card.getStyleClass().add("page-card");
         Label heading=new Label("Application Information"); heading.getStyleClass().add("section-title");
         Label app=new Label("CampusClaim Desktop Edition"); app.getStyleClass().add("settings-app-name");
