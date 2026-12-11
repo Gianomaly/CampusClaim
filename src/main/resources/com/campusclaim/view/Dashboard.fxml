@@ -16,8 +16,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.SVGPath?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -28,14 +26,9 @@
             <HBox alignment="CENTER_LEFT" spacing="16">
                 <HBox alignment="CENTER_LEFT" spacing="11" HBox.hgrow="ALWAYS">
                     <StackPane prefWidth="44" prefHeight="44" styleClass="logo-mark dashboard-logo">
-                        <SVGPath content="M22 2 L40 9 L39 27 Q36 39 22 43 Q8 39 5 27 L4 9 Z"
-                                 styleClass="logo-shield"/>
-                        <SVGPath content="M13 22 L19 28 L31 15" fill="TRANSPARENT"
-                                 stroke="WHITE" strokeWidth="3" strokeLineCap="ROUND" strokeLineJoin="ROUND"/>
-                        <Circle centerX="31" centerY="31" radius="6" fill="TRANSPARENT"
-                                stroke="WHITE" strokeWidth="2.5"/>
-                        <Line startX="35" startY="35" endX="41" endY="41"
-                              stroke="WHITE" strokeWidth="3" strokeLineCap="ROUND"/>
+                        <SVGPath content="M22 2 L40 9 L39 27 Q36 39 22 43 Q8 39 5 27 L4 9 Z M13 22 L19 28 L31 15 M29 26 A6 6 0 1 0 41 26 A6 6 0 1 0 29 26 M38 35 L43 40"
+                                 fill="TRANSPARENT" stroke="WHITE" strokeWidth="2.8"
+                                 strokeLineCap="ROUND" strokeLineJoin="ROUND"/>
                     </StackPane>
                     <VBox spacing="2">
                         <Label text="CampusClaim" styleClass="dashboard-title"/>
