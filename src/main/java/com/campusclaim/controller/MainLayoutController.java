@@ -501,16 +501,19 @@ public class MainLayoutController {
                 return value==null ? "" : String.valueOf(value.intValue());
             }
         });
-        chart.getData().get(0).getData().forEach(data -> {
-            Label valueLabel=new Label(String.valueOf(data.getXValue().intValue()));
-            valueLabel.getStyleClass().add("bar-value-label");
+        chart.getData().get(0).getData().forEach(data ->
             data.nodeProperty().addListener((obs,oldNode,newNode)->{
                 if(newNode!=null) {
                     StackPane bar=(StackPane)newNode;
                     Tooltip.install(bar,new Tooltip(data.getYValue()+": "+data.getXValue().intValue()+" reports"));
+                    Label valueLabel=new Label(String.valueOf(data.getXValue().intValue()));
+                    valueLabel.getStyleClass().add("bar-value-label");
+                    valueLabel.setMouseTransparent(true);
+                    bar.getChildren().add(valueLabel);
+                    StackPane.setAlignment(valueLabel,Pos.CENTER_RIGHT);
+                    valueLabel.setTranslateX(28);
                 }
-            });
-        });
+            }));
 
         VBox card=new VBox(10,new Label("Category Activity"),chart);
         styleChartCard(card);
