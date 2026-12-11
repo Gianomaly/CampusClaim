@@ -34,7 +34,11 @@ public class MainLayoutController {
     private TableView<LostItem> itemsTable;
 
     @FXML private void initialize() { showDashboard(); }
-    public void setStaffName(String name) { staffName=name; welcomeLabel.setText("Welcome, "+name); }
+    public void setStaffName(String name) {
+        staffName=name;
+        welcomeLabel.setText("Welcome, "+name);
+        if(contentArea!=null) showDashboard();
+    }
 
     private void showPage(String title,String subtitle,Node content) {
         pageTitle.setText(title); pageSubtitle.setText(subtitle);
@@ -89,9 +93,9 @@ public class MainLayoutController {
         ComboBox<String> filter=new ComboBox<>();
         filter.getItems().setAll("All Items","Awaiting Claim","Claimed");
         filter.setValue("All Items");
-        filter.setOnAction(e->refreshClaimTable(table,filter.getValue()));
         TableView<LostItem> table=createClaimTable();
         table.setItems(FXCollections.observableArrayList(manager.getAllItems()));
+        filter.setOnAction(e->refreshClaimTable(table,filter.getValue()));
         Label hint=new Label("Select an unclaimed item, then record the person receiving it.");
         hint.getStyleClass().add("helper-text");
         Button markClaimed=new Button("Record Claim");
