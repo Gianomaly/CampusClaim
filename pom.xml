@@ -20,7 +20,13 @@
             </plugin>
             <plugin>
                 <groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version>
-                <configuration><mainClass>com.campusclaim/com.campusclaim.Main</mainClass></configuration>
+                <configuration>
+                    <mainClass>com.campusclaim/com.campusclaim.Main</mainClass>
+                    <options>
+                        <option>--enable-native-access=javafx.graphics</option>
+                        <option>--sun-misc-unsafe-memory-access=allow</option>
+                    </options>
+                </configuration>
             </plugin>
         </plugins>
     </build>
