@@ -496,11 +496,6 @@ public class MainLayoutController {
         chart.setVerticalGridLinesVisible(false);
         chart.setAlternativeRowFillVisible(false);
         chart.setAlternativeColumnFillVisible(false);
-        chart.getXAxis().setTickLabelFormatter(new NumberAxis.DefaultFormatter(x) {
-            @Override public String toString(Number value) {
-                return value==null ? "" : String.valueOf(value.intValue());
-            }
-        });
         chart.getData().get(0).getData().forEach(data ->
             data.nodeProperty().addListener((obs,oldNode,newNode)->{
                 if(newNode!=null) {
