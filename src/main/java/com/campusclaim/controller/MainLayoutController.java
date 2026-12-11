@@ -174,7 +174,10 @@ public class MainLayoutController {
     /** Builds an interactive analytics page. Every visual and export follows the active filters. */
     @FXML private void showReports() {
         setActiveNavigation(reportsNav);
+
         VBox page=pageContainer();
+        page.setFillWidth(true);
+        page.setMaxWidth(Double.MAX_VALUE);
 
         HBox heading=new HBox(14);
         heading.setAlignment(Pos.CENTER_LEFT);
@@ -187,7 +190,7 @@ public class MainLayoutController {
         export.getStyleClass().add("primary-button");
 
         ComboBox<String> categoryFilter=new ComboBox<>();
-        categoryFilter.getItems().add("All Categories");
+        categoryFilter.getItems().setAll("All Categories");
         categoryFilter.getItems().addAll(categories);
         categoryFilter.setValue("All Categories");
         categoryFilter.setMaxWidth(Double.MAX_VALUE);
@@ -199,39 +202,49 @@ public class MainLayoutController {
 
         DatePicker fromDate=new DatePicker();
         fromDate.setPromptText("From date");
+        fromDate.setMaxWidth(Double.MAX_VALUE);
         DatePicker toDate=new DatePicker();
         toDate.setPromptText("To date");
-        fromDate.setMaxWidth(Double.MAX_VALUE);
         toDate.setMaxWidth(Double.MAX_VALUE);
 
         Button reset=new Button("Reset Filters");
         reset.getStyleClass().add("secondary-button");
-        FlowPane filters=new FlowPane(10,10,
+        FlowPane filters=new FlowPane(12,12,
             filterField("CATEGORY",categoryFilter),
             filterField("STATUS",statusFilter),
-            filterField("FROM",fromDate),
-            filterField("TO",toDate),reset);
-        filters.setAlignment(Pos.BOTTOM_LEFT);
+            filterField("FROM DATE",fromDate),
+            filterField("TO DATE",toDate),reset);
+        filters.setAlignment(Pos.CENTER_LEFT);
+        filters.setMaxWidth(Double.MAX_VALUE);
         filters.getStyleClass().add("report-filter-bar");
 
-        FlowPane metrics=new FlowPane(14,14);
-        FlowPane charts=new FlowPane();
-        charts.setHgap(16);
-        charts.setVgap(16);
-        charts.setPrefWrapLength(900);
+        HBox metrics=new HBox(14);
+        metrics.setAlignment(Pos.CENTER);
+        metrics.setMaxWidth(Double.MAX_VALUE);
+        metrics.getStyleClass().add("report-metrics");
+
+        HBox charts=new HBox(16);
+        charts.setAlignment(Pos.TOP_CENTER);
+        charts.setMaxWidth(Double.MAX_VALUE);
+
         VBox categoriesCard=new VBox();
+        categoriesCard.setMaxWidth(Double.MAX_VALUE);
         Label resultCount=new Label();
         resultCount.getStyleClass().add("helper-text");
 
         Runnable refresh=()->{
             if(fromDate.getValue()!=null&&toDate.getValue()!=null&&fromDate.getValue().isAfter(toDate.getValue())) {
-                resultCount.setText("The start date must be on or before the end date.");
+                resultCount.setText("Invalid date range: the start date must be on or before the end date.");
+                metrics.getChildren().clear();
+                charts.getChildren().clear();
+                categoriesCard.getChildren().clear();
                 export.setDisable(true);
                 return;
             }
+
             LostItem[] filtered=filterReportItems(categoryFilter.getValue(),statusFilter.getValue(),
                 fromDate.getValue(),toDate.getValue());
-            metrics.getChildren().setAll(reportMetricCards(filtered));
+            metrics.getChildren().setAll(reportMetricCards(filtered).getChildren());
             charts.getChildren().setAll(statusChartCard(filtered),categoryChartCard(filtered));
             categoriesCard.getChildren().setAll(categorySummaryCard(filtered));
             resultCount.setText("Showing "+filtered.length+" of "+manager.getItemCount()+" item records");
@@ -243,7 +256,8 @@ public class MainLayoutController {
                 alert(Alert.AlertType.WARNING,"Invalid Date Range","The start date must be on or before the end date.");
                 return;
             }
-            exportReport(filterReportItems(categoryFilter.getValue(),statusFilter.getValue(),fromDate.getValue(),toDate.getValue()));
+            exportReport(filterReportItems(categoryFilter.getValue(),statusFilter.getValue(),
+                fromDate.getValue(),toDate.getValue()));
         });
         categoryFilter.setOnAction(e->refresh.run());
         statusFilter.setOnAction(e->refresh.run());
@@ -263,6 +277,7 @@ public class MainLayoutController {
 
         ScrollPane scroll=new ScrollPane(page);
         scroll.setFitToWidth(true);
+        scroll.setFitToHeight(false);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scroll.getStyleClass().add("report-scroll");
@@ -300,18 +315,29 @@ public class MainLayoutController {
         return true;
     }
 
-    private FlowPane reportMetricCards(LostItem[] items) {
+    private HBox reportMetricCards(LostItem[] items) {
         int claimed=0;
         for(LostItem item:items) if("Claimed".equalsIgnoreCase(item.getStatus())) claimed++;
         int unclaimed=items.length-claimed;
         double rate=items.length==0?0:claimed*100.0/items.length;
-        FlowPane cards=new FlowPane(14,14);
-        cards.getStyleClass().add("report-metrics");
-        cards.getChildren().addAll(
-            metric("MATCHING REPORTS",String.valueOf(items.length),"metric-blue"),
-            metric("CLAIMED",String.valueOf(claimed),"metric-green"),
-            metric("AWAITING CLAIM",String.valueOf(unclaimed),"metric-amber"),
-            metric("CLAIM RATE",String.format(java.util.Locale.US,"%.1f%%",rate),"metric-purple"));
+
+        HBox cards=new HBox(14);
+        cards.setAlignment(Pos.CENTER);
+        cards.setMaxWidth(Double.MAX_VALUE);
+        String[][] values={
+            {"MATCHING REPORTS",String.valueOf(items.length),"metric-blue"},
+            {"CLAIMED",String.valueOf(claimed),"metric-green"},
+            {"AWAITING CLAIM",String.valueOf(unclaimed),"metric-amber"},
+            {"CLAIM RATE",String.format(java.util.Locale.US,"%.1f%%",rate),"metric-purple"}
+        };
+        for(String[] value:values) {
+            VBox card=metric(value[0],value[1],value[2]);
+            card.setMinWidth(0);
+            card.setPrefWidth(0);
+            card.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(card,Priority.ALWAYS);
+            cards.getChildren().add(card);
+        }
         return cards;
     }
 
@@ -371,22 +397,30 @@ public class MainLayoutController {
     }
 
     private VBox categorySummaryCard(LostItem[] items) {
-        VBox card=new VBox(12);
+        VBox card=new VBox(14);
         card.getStyleClass().add("page-card");
+        card.setMaxWidth(Double.MAX_VALUE);
+
         Label heading=new Label("Category Breakdown");
         heading.getStyleClass().add("card-heading");
+        Label description=new Label("All registered item categories and the number of matching reports in each.");
+        description.getStyleClass().add("helper-text");
+
         FlowPane grid=new FlowPane(12,12);
-        grid.setPrefWrapLength(850);
+        grid.setAlignment(Pos.TOP_LEFT);
         grid.setMaxWidth(Double.MAX_VALUE);
         for(String category:categories) {
             int count=0;
             for(LostItem item:items) if(category.equals(item.getCategory())) count++;
-            VBox tile=new VBox(6,new Label(category),new Label(String.valueOf(count)+" items"));
+            VBox tile=new VBox(7,new Label(category),new Label(count+" "+(count==1?"item":"items")));
             tile.getStyleClass().add("category-summary-tile");
             tile.getChildren().get(1).getStyleClass().add("category-count");
+            tile.setMinWidth(175);
+            tile.setPrefWidth(205);
+            tile.setMaxWidth(250);
             grid.getChildren().add(tile);
         }
-        card.getChildren().addAll(heading,grid);
+        card.getChildren().addAll(heading,description,grid);
         return card;
     }
 
@@ -394,16 +428,19 @@ public class MainLayoutController {
         int claimed=0;
         for(LostItem item:items) if("Claimed".equalsIgnoreCase(item.getStatus())) claimed++;
         int unclaimed=items.length-claimed;
+
         PieChart chart=new PieChart();
-        if(claimed>0) chart.getData().add(new PieChart.Data("Claimed ("+claimed+")",claimed));
-        if(unclaimed>0) chart.getData().add(new PieChart.Data("Unclaimed ("+unclaimed+")",unclaimed));
+        if(claimed>0) chart.getData().add(new PieChart.Data("Claimed",claimed));
+        if(unclaimed>0) chart.getData().add(new PieChart.Data("Awaiting Claim",unclaimed));
         chart.setTitle("Claim Outcomes");
         chart.setLabelsVisible(true);
         chart.setLegendVisible(true);
-        chart.setAnimated(true);
-        chart.setMinHeight(280);
-        chart.setPrefHeight(320);
-        VBox card=new VBox(8,new Label("Claim Status"),chart);
+        chart.setAnimated(false);
+        chart.setMinSize(300,300);
+        chart.setPrefSize(440,360);
+        chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
+
+        VBox card=new VBox(10,new Label("Claim Status"),chart);
         styleChartCard(card);
         VBox.setVgrow(chart,Priority.ALWAYS);
         return card;
@@ -411,17 +448,24 @@ public class MainLayoutController {
 
     private VBox categoryChartCard(LostItem[] items) {
         NumberAxis x=new NumberAxis();
+        x.setLabel("Number of Reports");
         x.setForceZeroInRange(true);
         x.setTickUnit(1);
         x.setMinorTickVisible(false);
         CategoryAxis y=new CategoryAxis();
+        y.setLabel("Item Category");
         y.setTickLabelGap(8);
+
         BarChart<Number,String> chart=new BarChart<>(x,y);
         chart.setTitle("Reports by Category");
         chart.setLegendVisible(false);
-        chart.setAnimated(true);
-        chart.setCategoryGap(7);
+        chart.setAnimated(false);
+        chart.setCategoryGap(8);
         chart.setBarGap(2);
+        chart.setMinSize(390,390);
+        chart.setPrefSize(560,440);
+        chart.setMaxSize(Double.MAX_VALUE,Double.MAX_VALUE);
+
         XYChart.Series<Number,String> series=new XYChart.Series<>();
         for(String category:categories) {
             int count=0;
@@ -429,9 +473,8 @@ public class MainLayoutController {
             series.getData().add(new XYChart.Data<>(count,category));
         }
         chart.getData().add(series);
-        chart.setMinHeight(330);
-        chart.setPrefHeight(360);
-        VBox card=new VBox(8,new Label("Category Activity"),chart);
+
+        VBox card=new VBox(10,new Label("Category Activity"),chart);
         styleChartCard(card);
         VBox.setVgrow(chart,Priority.ALWAYS);
         return card;
@@ -440,8 +483,8 @@ public class MainLayoutController {
     private void styleChartCard(VBox card) {
         card.getStyleClass().add("page-card");
         card.getChildren().get(0).getStyleClass().add("card-heading");
-        card.setMinWidth(320);
-        card.setPrefWidth(440);
+        card.setMinWidth(0);
+        card.setPrefWidth(0);
         card.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(card,Priority.ALWAYS);
     }
