@@ -55,7 +55,20 @@ public class DashboardController {
     @FXML private PieChart statusPieChart;
     @FXML private BarChart<String, Number> categoryBarChart;
 
-    private final String[] categories = {"Gadgets", "IDs/Wallets", "Tumblers", "Books", "Others"};
+    private final String[] categories = {
+            "Electronics",
+            "IDs & Documents",
+            "Wallets & Bags",
+            "Keys & Accessories",
+            "Clothing & Accessories",
+            "Books & School Supplies",
+            "Bottles & Food Containers",
+            "Jewelry & Watches",
+            "Sports & Recreation",
+            "Personal Care",
+            "Umbrellas & Rain Gear",
+            "Others"
+    };
 
     @FXML
     private void initialize() {
