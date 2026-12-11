@@ -154,3 +154,20 @@
 .status-returned .activity-value { -fx-text-fill:#16845b; }
 .status-total .activity-value { -fx-text-fill:#2367b1; }
 .category-count { -fx-font-weight:bold; -fx-text-fill:#2367b1; }
+
+/* Improve table selection readability */
+.items-table .table-row-cell:selected {
+    -fx-background-color: #c7ddf5;
+}
+.items-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #173b63;
+}
+.items-table .table-row-cell:selected:focused {
+    -fx-background-color: #b8d3f0;
+}
+.items-table .table-row-cell:selected .table-cell.status-claimed {
+    -fx-text-fill: #116b4a;
+}
+.items-table .table-row-cell:selected .table-cell.status-unclaimed {
+    -fx-text-fill: #89540f;
+}
