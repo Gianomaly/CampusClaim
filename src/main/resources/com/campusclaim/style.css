@@ -110,11 +110,46 @@
 .sidebar-title { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: white; }
 .sidebar-tagline { -fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #9bc9f1; -fx-letter-spacing: 1.4px; }
 .sidebar-section { -fx-text-fill: #83acd2; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 12 8 4 8; }
-.nav-button { -fx-background-color: transparent; -fx-text-fill: #e2efff; -fx-font-size: 13px; -fx-font-weight: bold;
- -fx-alignment: CENTER_LEFT; -fx-padding: 12 13; -fx-background-radius: 8; -fx-cursor: hand; }
-.nav-button:hover { -fx-background-color: rgba(255,255,255,0.12); }
-.nav-button:focused,.nav-active { -fx-background-color: linear-gradient(to right,#287fc4,#2367b1); -fx-text-fill: white; }
-.nav-logout { -fx-text-fill: #ffd6d6; }
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dcecff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 14;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-cursor: hand;
+}
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-text-fill: white;
+}
+.nav-button:focused {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-border-color: transparent;
+}
+.nav-button.nav-active {
+    -fx-background-color: rgba(104,181,245,0.22);
+    -fx-text-fill: white;
+    -fx-border-color: transparent transparent transparent #76c5ff;
+    -fx-border-width: 0 0 0 3;
+    -fx-font-weight: bold;
+}
+.nav-button.nav-active:hover {
+    -fx-background-color: rgba(104,181,245,0.28);
+}
+.nav-logout {
+    -fx-text-fill: #e8dada;
+}
+.nav-logout:hover {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-text-fill: white;
+}
 .sidebar-footer { -fx-text-fill: #8db2d5; -fx-font-size: 10px; -fx-padding: 12 5 0 5; }
 .app-topbar { -fx-background-color: white; -fx-border-color: transparent transparent #dce7f3 transparent; }
 .page-heading { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #173b63; }
