@@ -49,6 +49,24 @@
     <center>
         <VBox spacing="10" styleClass="content-area">
             <padding><Insets top="18" right="18" bottom="12" left="22"/></padding>
+            <HBox spacing="12" styleClass="summary-cards">
+                <VBox spacing="5" HBox.hgrow="ALWAYS" styleClass="summary-card">
+                    <Label text="TOTAL REPORTED" styleClass="summary-label"/>
+                    <Label fx:id="totalItemsValue" text="0" styleClass="summary-value"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" styleClass="summary-card">
+                    <Label text="CLAIMED ITEMS" styleClass="summary-label"/>
+                    <Label fx:id="claimedItemsValue" text="0" styleClass="summary-value claimed-value"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" styleClass="summary-card">
+                    <Label text="UNCLAIMED ITEMS" styleClass="summary-label"/>
+                    <Label fx:id="unclaimedItemsValue" text="0" styleClass="summary-value unclaimed-value"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" styleClass="summary-card">
+                    <Label text="CLAIM RATE" styleClass="summary-label"/>
+                    <Label fx:id="claimRateValue" text="0.0%" styleClass="summary-value rate-value"/>
+                </VBox>
+            </HBox>
             <HBox alignment="CENTER_LEFT" spacing="8">
                 <Label text="Reported Items" styleClass="section-title"/>
                 <Label text="Select a row to view or edit its details" styleClass="helper-text"/>
